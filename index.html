@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 INFERNO WILL </title>
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Inferno%20Will%20Sanctum%22%2C%22short_name%22%3A%22InfernoWill%22%2C%22description%22%3A%2230-Day%20Willpower%20Rebuild%20System%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23111111%22%2C%22theme_color%22%3A%22%23ff2200%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg%3D%3D%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fpng%22%7D%5D%7D">
+    <meta name="theme-color" content="#ff2200">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="InfernoWill">
+    
+    <!-- Preload font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111;
+            --border-color: #800000;
+            --accent-primary: #ff2200;
+            --accent-secondary: #ff5555;
+            --glow-color: #ff0000;
+            --progress-bg: #1a1a1a;
+            --fire-glow: #ff4400;
+            --fail-color: #ff0022;
+            --pass-color: #ffaa00;
+            --perfect-color: #00ff44;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Orbitron', sans-serif;
+            background: radial-gradient(ellipse at center, #1a0000 0%, #000000 70%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 15px;
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-user-select: none;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        .container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 15px;
+            border: 3px solid var(--border-color);
+            border-radius: 20px;
+            background: var(--bg-primary);
+            box-shadow: 
+                0 0 30px var(--glow-color),
+                inset 0 0 20px rgba(255, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 1px solid var(--accent-primary);
+            border-radius: 25px;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+        }
+
+        h1 {
+            color: var(--accent-primary);
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-shadow: 
+                0 0 10px var(--glow-color),
+                0 0 20px var(--glow-color),
+                0 0 30px var(--fire-glow);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            animation: titlePulse 3s infinite alternate;
+        }
+
+        @keyframes titlePulse {
+            0% { text-shadow: 0 0 10px var(--glow-color), 0 0 20px var(--glow-color); }
+            100% { text-shadow: 0 0 15px var(--glow-color), 0 0 30px var(--fire-glow), 0 0 40px #ff5500; }
+        }
+
+        .mode-indicator {
+            color: var(--perfect-color);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--accent-secondary);
+            font-size: 0.8rem;
+            margin-bottom: 5px;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--accent-primary);
+            text-shadow: 0 0 10px var(--glow-color);
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--accent-secondary);
+            margin-top: 3px;
+        }
+
+        .progress-container {
+            margin-bottom: 20px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            color: var(--accent-secondary);
+        }
+
+        .progress-bar {
+            height: 20px;
+            background: var(--progress-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7);
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 8px;
+            background: linear-gradient(90deg, var(--accent-primary), #ff5500, #ffaa00);
+            transition: width 0.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+            box-shadow: 
+                0 0 20px var(--accent-primary),
+                inset 0 0 10px rgba(255, 255, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: progressShine 2s infinite;
+        }
+
+        @keyframes progressShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .quote-container {
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            background: linear-gradient(135deg, rgba(255,34,0,0.1), rgba(255,85,0,0.05));
+            font-style: italic;
+            color: var(--accent-secondary);
+            position: relative;
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+
+        .quote-container::before {
+            content: '"';
+            position: absolute;
+            top: 5px;
+            left: 10px;
+            font-size: 3rem;
+            color: rgba(255, 34, 0, 0.2);
+            font-family: serif;
+        }
+
+        .days-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .day {
+            background: linear-gradient(135deg, var(--bg-secondary), #0f0f0f);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            transition: all 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .day::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .day:hover {
+            transform: translateY(-3px);
+            box-shadow: 
+                0 8px 20px rgba(255, 0, 0, 0.3),
+                0 0 25px rgba(255, 34, 0, 0.2);
+        }
+
+        .day:hover::before {
+            opacity: 1;
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 34, 0, 0.3);
+        }
+
+        .day-title {
+            color: var(--accent-secondary);
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .day-rank {
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.7rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            min-width: 50px;
+            text-align: center;
+        }
+
+        .rank-fail {
+            background: linear-gradient(135deg, #660000, #330000);
+            color: var(--fail-color);
+            box-shadow: 0 0 8px rgba(255, 0, 34, 0.5);
+        }
+
+        .rank-pass {
+            background: linear-gradient(135deg, #664400, #332200);
+            color: var(--pass-color);
+            box-shadow: 0 0 8px rgba(255, 170, 0, 0.5);
+        }
+
+        .rank-perfect {
+            background: linear-gradient(135deg, #006600, #003300);
+            color: var(--perfect-color);
+            box-shadow: 0 0 12px rgba(0, 255, 68, 0.7);
+            animation: rankGlow 2s infinite alternate;
+        }
+
+        @keyframes rankGlow {
+            0% { box-shadow: 0 0 8px rgba(0, 255, 68, 0.5); }
+            100% { box-shadow: 0 0 15px rgba(0, 255, 68, 0.9), 0 0 25px rgba(0, 255, 68, 0.5); }
+        }
+
+        .fire-banner {
+            text-align: center;
+            padding: 10px;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, rgba(255,34,0,0.2), rgba(255,85,0,0.1));
+            border: 1px solid var(--accent-primary);
+            border-radius: 6px;
+            color: var(--accent-primary);
+            font-weight: 900;
+            text-shadow: 0 0 10px var(--glow-color);
+            display: none;
+            animation: infernoBlaze 1.5s infinite alternate;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.9rem;
+        }
+
+        @keyframes infernoBlaze {
+            0% { 
+                text-shadow: 0 0 5px var(--glow-color);
+                box-shadow: 0 0 8px var(--accent-primary);
+                transform: scale(1);
+            }
+            100% { 
+                text-shadow: 0 0 15px var(--glow-color), 0 0 25px var(--fire-glow);
+                box-shadow: 0 0 15px var(--accent-primary), 0 0 25px var(--glow-color);
+                transform: scale(1.02);
+            }
+        }
+
+        .timer-display {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--accent-secondary);
+            margin-bottom: 12px;
+            padding: 8px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 6px;
+            border: 1px solid rgba(255, 34, 0, 0.3);
+        }
+
+        .tasks {
+            list-style: none;
+            margin-bottom: 15px;
+        }
+
+        .task {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-radius: 6px;
+            background: rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            min-height: 50px;
+        }
+
+        .task:hover {
+            background: rgba(102, 0, 0, 0.2);
+            border: 1px solid rgba(255, 34, 0, 0.3);
+        }
+
+        .task input[type="checkbox"] {
+            appearance: none;
+            -webkit-appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid var(--border-color);
+            border-radius: 4px;
+            margin-right: 12px;
+            position: relative;
+            cursor: pointer;
+            background: var(--bg-primary);
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+        }
+
+        .task input[type="checkbox"]:hover {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 8px rgba(255, 34, 0, 0.5);
+        }
+
+        .task input[type="checkbox"]:checked {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 12px var(--accent-primary);
+        }
+
+        .task input[type="checkbox"]:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 14px;
+            font-weight: 900;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .task input[type="checkbox"]:checked + .task-text {
+            text-decoration: line-through;
+            color: var(--accent-secondary);
+            opacity: 0.8;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 0.85rem;
+            line-height: 1.3;
+        }
+
+        .reflection {
+            margin-top: 15px;
+        }
+
+        .reflection textarea {
+            width: 100%;
+            height: 80px;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .reflection textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 12px rgba(255, 34, 0, 0.5);
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            padding: 14px;
+            background: linear-gradient(135deg, var(--bg-secondary), #0a0a0a);
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            color: #fff;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            font-size: 0.9rem;
+            min-height: 50px;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 0, 0, 0.4);
+            border-color: var(--accent-primary);
+        }
+
+        button:hover::before {
+            left: 100%;
+        }
+
+        .export-btn {
+            background: linear-gradient(135deg, rgba(0,102,0,0.3), rgba(0,51,0,0.2));
+            border-color: #006600;
+        }
+
+        .reset-btn {
+            background: linear-gradient(135deg, rgba(102,0,0,0.4), rgba(51,0,0,0.3));
+        }
+
+        .streak-effects .day {
+            border-color: var(--perfect-color);
+            box-shadow: 0 0 15px rgba(0, 255, 68, 0.3);
+        }
+
+        .streak-effects .progress-fill {
+            background: linear-gradient(90deg, #00ff44, #00ffaa, #00ffff);
+            box-shadow: 0 0 20px rgba(0, 255, 68, 0.7);
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            background: var(--accent-primary);
+            border-radius: 50%;
+            animation: float 3s ease-in infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-80px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Mobile optimizations */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            
+            .container {
+                padding: 12px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+            
+            .day-header {
+                flex-direction: column;
+                gap: 8px;
+                text-align: center;
+            }
+            
+            .task {
+                padding: 8px;
+                min-height: 45px;
+            }
+            
+            button {
+                padding: 12px;
+                font-size: 0.8rem;
+            }
+        }
+
+        /* BlackBerry Z10 specific */
+        @media (max-width: 384px) and (max-height: 640px) {
+            .container {
+                padding: 8px;
+            }
+            
+            h1 {
+                font-size: 1.3rem;
+            }
+            
+            .stat-value {
+                font-size: 1.3rem;
+            }
+            
+            .day {
+                padding: 12px;
+            }
+            
+            .task-text {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="mode-indicator">SANCTUM MODE ACTIVATED</div>
+            <h1>🔥 INFERNO WILL 🔥</h1>
+            <div class="subtitle">30-DAY WILLPOWER REBUILD - BRUTAL DISCIPLINE</div>
+        </header>
+
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-value" id="streak-count">0</div>
+                <div class="stat-label">CURRENT STREAK</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value" id="completion-rate">0%</div>
+                <div class="stat-label">SUCCESS RATE</div>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <div class="progress-info">
+                <span>MISSION PROGRESS</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="quote-container">
+            <div id="daily-quote">"DISCIPLINE IS THE FIRE THAT FORGES LEGENDS"</div>
+        </div>
+
+        <div class="days-container" id="days-container">
+            <!-- Days generated by JavaScript -->
+        </div>
+
+        <div class="controls">
+            <button class="export-btn" id="export-btn">EXPORT DATA</button>
+            <button class="reset-btn" id="reset-btn">HARD RESET</button>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced quotes with brutal discipline focus
+        const quotes = [
+            "DISCIPLINE IS THE FIRE THAT FORGES LEGENDS",
+            "PAIN IS WEAKNESS LEAVING THE BODY - EMBRACE IT",
+            "THE MIND BREAKS BEFORE THE WILL - TRAIN BOTH",
+            "NO EXCUSES - ONLY RESULTS OR CONSEQUENCES",
+            "EACH COMPLETED DAY FORGES A STRONGER VERSION OF YOU",
+            "THE PATH TO POWER IS PAVED WITH DAILY VICTORIES",
+            "YOUR FUTURE SELF IS WATCHING - MAKE THEM PROUD",
+            "DISCIPLINE IS THE BRIDGE BETWEEN GOALS AND REALITY",
+            "THE ONLY APPROPRIATE RESPONSE TO FAILURE IS GREATER EFFORT",
+            "WILLPOWER IS A MUSCLE - BLEED TO STRENGTHEN IT"
+        ];
+
+        // Enhanced tasks
+        const dailyTasks = [
+            { 
+                id: 'cold-start', 
+                text: 'COLD START: Out of bed in 60s, ice water, 2min standing meditation'
+            },
+            { 
+                id: 'body-control', 
+                text: 'BODY CONTROL: 30min intense training (push-ups, squats, planks, wall-sits)'
+            },
+            { 
+                id: 'stillness', 
+                text: 'STILLNESS DRILL: Absolute stillness, 300 breath count, zero movement'
+            },
+            { 
+                id: 'micro-discipline', 
+                text: 'MICRO-DISCIPLINE: Perfect posture, no distractions, focused execution'
+            },
+            { 
+                id: 'action-control', 
+                text: 'ACTION CONTROL: 45min deep work (study, creation, skill development)'
+            },
+            { 
+                id: 'reflection', 
+                text: 'REFLECTION: Brutal self-assessment - "Did I give my absolute maximum today?"'
+            }
+        ];
+
+        // Service Worker for PWA functionality
+        if ('serviceWorker' in navigator) {
+            const swScript = `
+                self.addEventListener('install', (event) => {
+                    self.skipWaiting();
+                    console.log('Inferno Will SW installed');
+                });
+                
+                self.addEventListener('activate', (event) => {
+                    console.log('Inferno Will SW activated');
+                });
+                
+                self.addEventListener('fetch', (event) => {
+                    // Cache-first strategy for offline support
+                    event.respondWith(
+                        caches.match(event.request)
+                            .then(response => response || fetch(event.request))
+                    );
+                });
+            `;
+            
+            const blob = new Blob([swScript], { type: 'application/javascript' });
+            const swURL = URL.createObjectURL(blob);
+            
+            navigator.serviceWorker.register(swURL)
+                .then(registration => console.log('SW registered'))
+                .catch(error => console.log('SW registration failed'));
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+            setInterval(updateTimers, 1000);
+            
+            // Prevent drag/drop and text selection for app-like feel
+            document.addEventListener('dragstart', e => e.preventDefault());
+            document.addEventListener('drop', e => e.preventDefault());
+        });
+
+        function initializeApp() {
+            setRandomQuote();
+            initializeDays();
+            setupEventListeners();
+            updateAllStats();
+            applyStreakEffects();
+        }
+
+        function setRandomQuote() {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('daily-quote').textContent = `"${randomQuote}"`;
+        }
+
+        function initializeDays() {
+            const container = document.getElementById('days-container');
+            container.innerHTML = '';
+            
+            const savedData = JSON.parse(localStorage.getItem('infernoWillData')) || {};
+            
+            for (let day = 1; day <= 30; day++) {
+                const dayData = savedData[day] || {
+                    completed: {},
+                    reflection: '',
+                    rank: 'Fail',
+                    lastUpdated: null
+                };
+                
+                const dayElement = createDayElement(day, dayData);
+                container.appendChild(dayElement);
+                
+                setupDayEventListeners(day);
+                updateDayVisuals(day, dayData);
+            }
+        }
+
+        function createDayElement(day, dayData) {
+            const dayEl = document.createElement('div');
+            dayEl.className = 'day';
+            dayEl.id = `day-${day}`;
+            
+            const tasksHTML = dailyTasks.map(task => `
+                <li class="task">
+                    <input type="checkbox" id="day-${day}-${task.id}" ${dayData.completed[task.id] ? 'checked' : ''}>
+                    <label for="day-${day}-${task.id}" class="task-text">${task.text}</label>
+                </li>
+            `).join('');
+            
+            dayEl.innerHTML = `
+                <div class="day-header">
+                    <div class="day-title">DAY ${day}</div>
+                    <div class="day-rank ${getRankClass(dayData.rank)}">${dayData.rank}</div>
+                </div>
+                <div class="fire-banner" id="fire-${day}">🔥 PERFECT EXECUTION 🔥</div>
+                <div class="timer-display" id="timer-${day}">${getNextDrillTime()}</div>
+                <ul class="tasks" id="tasks-${day}">
+                    ${tasksHTML}
+                </ul>
+                <div class="reflection">
+                    <textarea id="reflection-${day}" placeholder="BRUTAL SELF-ASSESSMENT: Did I give my absolute maximum today? What will I improve tomorrow?">${dayData.reflection}</textarea>
+                </div>
+            `;
+            
+            return dayEl;
+        }
+
+        function getRankClass(rank) {
+            switch(rank) {
+                case 'A+': return 'rank-perfect';
+                case 'A': return 'rank-pass';
+                case 'Pass': return 'rank-pass';
+                default: return 'rank-fail';
+            }
+        }
+
+        function setupDayEventListeners(day) {
+            dailyTasks.forEach(task => {
+                const checkbox = document.getElementById(`day-${day}-${task.id}`);
+                checkbox.addEventListener('change', () => updateDayStatus(day));
+            });
+            
+            const textarea = document.getElementById(`reflection-${day}`);
+            textarea.addEventListener('input', () => saveReflection(day, textarea.value));
+        }
+
+        function updateDayVisuals(day, dayData) {
+            const fireBanner = document.getElementById(`fire-${day}`);
+            if (fireBanner) {
+                fireBanner.style.display = dayData.rank === 'A+' ? 'block' : 'none';
+            }
+            
+            const rankElement = document.querySelector(`#day-${day} .day-rank`);
+            if (rankElement) {
+                rankElement.textContent = dayData.rank;
+                rankElement.className = `day-rank ${getRankClass(dayData.rank)}`;
+            }
+        }
+
+        function updateDayStatus(day) {
+            const completedTasks = {};
+            let completedCount = 0;
+            
+            dailyTasks.forEach(task => {
+                const checkbox = document.getElementById(`day-${day}-${task.id}`);
+                if (checkbox) {
+                    completedTasks[task.id] = checkbox.checked;
+                    if (checkbox.checked) completedCount++;
+                }
+            });
+            
+            const rank = calculateRank(completedCount);
+            const reflectionElement = document.getElementById(`reflection-${day}`);
+            const reflection = reflectionElement ? reflectionElement.value : '';
+            
+            saveDayData(day, completedTasks, reflection, rank);
+            updateDayVisuals(day, { completed: completedTasks, reflection, rank });
+            updateAllStats();
+            
+            if (rank === 'A+') {
+                createParticles(day);
+            }
+        }
+
+        function calculateRank(completedCount) {
+            if (completedCount === dailyTasks.length) return 'A+';
+            if (completedCount >= dailyTasks.length - 1) return 'A';
+            if (completedCount >= 4) return 'Pass';
+            return 'Fail';
+        }
+
+        function saveReflection(day, text) {
+            const completedTasks = {};
+            dailyTasks.forEach(task => {
+                const checkbox = document.getElementById(`day-${day}-${task.id}`);
+                if (checkbox) {
+                    completedTasks[task.id] = checkbox.checked;
+                }
+            });
+            
+            const completedCount = Object.values(completedTasks).filter(v => v).length;
+            const rank = calculateRank(completedCount);
+            
+            saveDayData(day, completedTasks, text, rank);
+            updateAllStats();
+        }
+
+        function saveDayData(day, completedTasks, reflection, rank) {
+            const savedData = JSON.parse(localStorage.getItem('infernoWillData')) || {};
+            savedData[day] = {
+                completed: completedTasks,
+                reflection: reflection,
+                rank: rank,
+                lastUpdated: new Date().toISOString()
+            };
+            localStorage.setItem('infernoWillData', JSON.stringify(savedData));
+        }
+
+        function updateAllStats() {
+            updateProgress();
+            updateStreak();
+            updateCompletionRate();
+            applyStreakEffects();
+        }
+
+        function updateProgress() {
+            const savedData = JSON.parse(localStorage.getItem('infernoWillData')) || {};
+            let completedDays = 0;
+            
+            for (let day = 1; day <= 30; day++) {
+                if (savedData[day] && savedData[day].rank !== 'Fail') {
+                    completedDays++;
+                }
+            }
+            
+            const progressPercent = Math.round((completedDays / 30) * 100);
+            document.getElementById('progress-percent').textContent = `${progressPercent}%`;
+            document.getElementById('progress-fill').style.width = `${progressPercent}%`;
+        }
+
+        function updateStreak() {
+            const savedData = JSON.parse(localStorage.getItem('infernoWillData')) || {};
+            let currentStreak = 0;
+            let broken = false;
+            
+            for (let day = 1; day <= 30; day++) {
+                if (savedData[day] && savedData[day].rank === 'A+' && !broken) {
+                    currentStreak++;
+                } else {
+                    broken = true;
+                }
+            }
+            
+            document.getElementById('streak-count').textContent = currentStreak;
+            
+            // Apply visual intensity based on streak
+            const streakCount = document.getElementById('streak-count');
+            if (currentStreak >= 7) {
+                streakCount.style.color = '#00ff44';
+                streakCount.style.textShadow = '0 0 15px #00ff44';
+            } else if (currentStreak >= 3) {
+                streakCount.style.color = '#ffaa00';
+                streakCount.style.textShadow = '0 0 10px #ffaa00';
+            } else {
+                streakCount.style.color = '#ff5555';
+                streakCount.style.textShadow = '0 0 5px #ff5555';
+            }
+        }
+
+        function updateCompletionRate() {
+            const savedData = JSON.parse(localStorage.getItem('infernoWillData')) || {};
+            let totalTasks = 0;
+            let completedTasks = 0;
+            
+            for (let day = 1; day <= 30; day++) {
+                if (savedData[day]) {
+                    dailyTasks.forEach(task => {
+                        totalTasks++;
+                        if (savedData[day].completed[task.id]) {
+                            completedTasks++;
+                        }
+                    });
+                }
+            }
+            
+            const completionRate = totalTasks > 0 ? Math.round((completedTasks / totalTasks) * 100) : 0;
+            document.getElementById('completion-rate').textContent = `${completionRate}%`;
+        }
+
+        function applyStreakEffects() {
+            const streak = parseInt(document.getElementById('streak-count').textContent);
+            const container = document.getElementById('days-container');
+            
+            if (streak >= 3) {
+                container.classList.add('streak-effects');
+            } else {
+                container.classList.remove('streak-effects');
+            }
+        }
+
+        function getNextDrillTime() {
+            const now = new Date();
+            const hours = now.getHours();
+            const minutes = now.getMinutes();
+            
+            if (hours < 5 || (hours === 5 && minutes < 30)) {
+                return `NEXT DRILL: 05:00 - MORNING ACTIVATION`;
+            } else if (hours < 22 || (hours === 22 && minutes < 10)) {
+                return `NEXT DRILL: 22:00 - NIGHT FORTIFICATION`;
+            } else {
+                return `NEXT DRILL: 05:00 - DAWN CHALLENGE`;
+            }
+        }
+
+        function updateTimers() {
+            for (let day = 1; day <= 30; day++) {
+                const timerElement = document.getElementById(`timer-${day}`);
+                if (timerElement) {
+                    timerElement.textContent = getNextDrillTime();
+                }
+            }
+        }
+
+        function createParticles(day) {
+            const dayElement = document.getElementById(`day-${day}`);
+            if (!dayElement) return;
+            
+            for (let i = 0; i < 10; i++) {
+                createParticle(dayElement);
+            }
+        }
+
+        function createParticle(parent) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            
+            const size = Math.random() * 4 + 2;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            const colors = ['#ff2200', '#ff5500', '#ffaa00', '#ffff00'];
+            particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = `${Math.random() * 100}%`;
+            
+            parent.appendChild(particle);
+            
+            setTimeout(() => {
+                if (particle.parentNode) {
+                    particle.parentNode.removeChild(particle);
+                }
+            }, 3000);
+        }
+
+        function setupEventListeners() {
+            document.getElementById('export-btn').addEventListener('click', exportData);
+            document.getElementById('reset-btn').addEventListener('click', resetAll);
+        }
+
+        function exportData() {
+            const savedData = localStorage.getItem('infernoWillData');
+            const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(savedData || '{}');
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute("href", dataStr);
+            downloadAnchorNode.setAttribute("download", "inferno_will_sanctum_data.json");
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            document.body.removeChild(downloadAnchorNode);
+        }
+
+        function resetAll() {
+            if (confirm('🔥 SANCTUM PROTOCOL: ERASE ALL PROGRESS?\n\nTHIS ACTION CANNOT BE REVERSED. ALL DATA WILL BE LOST.')) {
+                localStorage.removeItem('infernoWillData');
+                initializeApp();
+            }
+        }
+
+        // Prevent context menu for app-like experience
+        document.addEventListener('contextmenu', e => e.preventDefault());
+    </script>
+</body>
+</html>
+
